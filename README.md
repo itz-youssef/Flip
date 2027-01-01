@@ -1,10 +1,29 @@
-This C++ program allows users to input a binary array, verify its validity, flip its bits (i.e., change every 0 to 1 and every 1 to 0), and extract a substring of specified length from it.
+# Minimum K-Bit Flips | Greedy Algorithm
 
-💡 Features
-✅ Dynamic input of binary values (0 or 1) only
+A C++ implementation of the greedy fixed-window bit-flip problem: given a binary array and window length k, determine how many contiguous k-element flips are needed to turn the entire array into ones.
 
-❌ Rejects non-binary inputs with colored error messages
+## What it implements
 
-🔁 Flips the entire binary array after validation
+- Validate binary input values.
+- Sweep from left to right; flip the next k bits whenever the current bit is zero.
+- Return −1 when the remaining zeros cannot be corrected.
+- Runs in O(nk) time in the worst case, modifying the input in place.
 
-the key feature is it gives the least number of flips and if the array chosen contains only 1's or 0's it returns -1
+## Source layout
+
+- [`new21.cpp`](new21.cpp) — Greedy algorithm, dynamic input array and console workflow.
+
+## Getting started
+
+Requires a C++17-compatible compiler. From the repository root:
+
+```bash
+g++ -std=c++17 "new21.cpp" -o bit-flips
+./bit-flips
+```
+
+Example: input array `0 1 0` with `k = 1` requires two flips.
+
+## Scope and limitations
+
+Use a positive array size and 1 ≤ k ≤ n. The current implementation does not fully guard invalid window sizes and is not the optimized sliding-window variant.
